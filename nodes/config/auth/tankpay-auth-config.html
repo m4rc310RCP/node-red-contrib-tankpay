@@ -1,0 +1,32 @@
+<script type="text/x-red" data-template-name="tankpay-auth-config">
+  <div class="form-row">
+    <label for="node-config-input-name"><i class="fa fa-tag"></i> Nome</label>
+    <input type="text" id="node-config-input-name" placeholder="Nome">
+	</div>
+
+  <div class="form-row">
+    <label for="node-config-input-cpfCnpj"><i class="fa fa-tag"></i> CPF/CNPJ</label>
+    <input type="text" id="node-config-input-cpfCnpj" placeholder="000.000.000-00">
+	</div>
+
+  <div class="form-row">
+    <label for="node-config-input-password"><i class="fa fa-tag"></i> Senha</label>
+    <input type="password" id="node-config-input-password" placeholder="Senha">
+	</div>
+</script>
+<script type="text/javascript">
+  RED.nodes.registerType('tankpay-auth-config', {
+    category: 'config',
+    defaults: {
+      name: { value: "" },
+      cpfCnpj: { value: "", required: true },
+      password: { value: "", required: true },
+    },
+		paletteLabel: function () {
+			return this.name || this.cpfCnpj || ""
+		},
+    label: function () {
+      return this.name || this.cpfCnpj || "";
+    }
+  });
+</script>

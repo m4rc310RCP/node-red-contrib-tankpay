@@ -1,0 +1,46 @@
+<script type="text/x-red" data-template-name="tankpay-server-config">
+  <div class="form-row">
+    <label for="node-config-input-name"><i class="fa fa-tag"></i> Nome</label>
+    <input type="text" id="node-config-input-name" placeholder="Nome">
+	</div>
+
+  <div class="form-row">
+    <label for="node-config-input-host">URL</label>
+    <input type="text" id="node-config-input-host" placeholder="https://host.com">
+	</div>
+
+  <div class="form-row">
+    <label for="node-config-input-version">Versão</label>
+    <input type="text" id="node-config-input-version" placeholder="v1">
+	</div>
+
+  <div class="form-row">
+    <label for="node-config-input-jwtSecret"><i class="fa fa-tag"></i> JWT</label>
+    <input type="password" id="node-config-input-jwtSecret" placeholder="Segredo JWT">
+	</div>
+
+</script>
+<script type="text/javascript">
+  RED.nodes.registerType('tankpay-server-config', {
+    category: 'config',
+    defaults: {
+      name: { value: "" },
+      host: { value: "", required: true, validate: (v)=>{
+				try {
+					new URL(v)
+					return true;
+				} catch (_) {
+					return false;
+				}
+			}},
+      version: { value: "v1", required: true },
+      jwtSecret: { value: "chave_super_secreta", required: true },
+    },
+		versioneLabel: function () {
+			return this.name || this.host || "Server Config"
+		},
+    label: function () {
+      return this.name || this.host || "Server Config";
+    }
+  });
+</script>

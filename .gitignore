@@ -1,0 +1,14 @@
+# Node modules
+node_modules/
+
+# Node-RED storage files
+*.json
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temp files
+tmp/
+temp/

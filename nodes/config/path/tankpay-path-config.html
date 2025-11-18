@@ -1,0 +1,38 @@
+<script type="text/x-red" data-template-name="tankpay-path-config">
+	<div class="form-row">
+    <label for="node-config-input-name"><i class="fa fa-tag"></i> Nome</label>
+    <input type="text" id="node-config-input-name" placeholder="Nome" />
+  </div>
+
+	<div class="form-row">
+		<label for="node-config-input-method"><i class="fa fa-tasks"></i> Método</label>
+		<select type="text" id="node-config-input-method" style="width:70%;">
+		<option value="get">GET</option>
+		<option value="post">POST</option>
+		<option value="put">PUT</option>
+		<option value="delete">DELETE</option>
+		<option value="patch">PATCH</option>
+		</select>
+	</div>
+
+	<div class="form-row">
+    <label for="node-config-input-path"><i class="fa fa-tag"></i> Path</label>
+    <input type="text" id="node-config-input-path" placeholder="Path" />
+  </div>
+</script>
+<script type="text/javascript">
+	RED.nodes.registerType('tankpay-path-config', {
+    category: 'config',
+    defaults: {
+      name: { value: "" },
+      method: { value:"get", required:true},
+      path: { value: "" },
+    },
+		paletteLabel: function () {
+			return this.name || this.path || 'path config';
+		},
+    label: function () {
+      return this.name || this.path || 'path config';
+    }
+  });
+</script>

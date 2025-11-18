@@ -1,0 +1,158 @@
+<script type="text/x-red" data-template-name="tankpay-main">
+  <div class="form-row">
+    <label for="node-input-name"><i class="fa fa-tag"></i> Nome</label>
+    <input type="text" id="node-input-name" />
+  </div>
+
+  <div class="form-row">
+    <label for="node-input-server"><i class="fa fa-server"></i> Server</label>
+    <input type="text" id="node-input-server">
+  </div>
+
+  <div class="form-row" id="row-node-input-path">
+    <label for="node-input-path"><i class="fa fa-link"></i> Path</label>
+    <input type="text" id="node-input-path">
+  </div>
+
+  <div class="form-row" id="row-node-reqAuth" style="display: flex;">
+    <label>&nbsp;</label>
+    <div style="display: flex; margin-left: 5px; flex-direction: column-reverse; gap: 10px; justify-content: center;">
+      <div style="display: flex; gap: 10px">
+        <input type="checkbox" id="node-input-isReqAuth" style="margin: 0px;">
+        <label id="node-input-isReqAuth-label" for="node-input-isReqAuth" style="text-wrap: nowrap; margin-bottom: 0;">Rota Autenticada</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-row" id="row-node-input-auth">
+    <label for="node-input-auth"><i class="fa fa-key"></i> Auth</label>
+    <input type="text" id="node-input-auth">
+  </div>
+	
+	<div class="form-row hide">
+		<label>&nbsp;</label>
+    <input type="text" id="node-input-pathName" />
+  </div>
+
+	<div class="form-row hide">
+		<label>&nbsp;</label>
+    <input type="text" id="node-input-info" />
+  </div>
+
+</script>
+
+<script type="text/javascript">
+	RED.nodes.registerType('tankpay-main', {
+		category: 'network',
+		color: "#94C9D5",
+		icon: "white-globe.svg",
+		defaults: {
+			name: { value: "" },
+			isReqAuth: { value: false },
+			pathName: { value: "" },
+			server: { value: "", type: "tankpay-server-config", required: true },
+			path: { value: "", type: "tankpay-path-config", required: true },
+			auth: { value: "", type: "tankpay-auth-config", required: false},
+		},
+		label: function () {
+			// const pathName = $("#node-input-name").val();
+			//const pathField = $("#node-input-path");
+			//const pathNode = RED.nodes.node(pathField.val());
+			return this.name || this.pathName || "Tankpay";
+		},
+		inputs: 1,
+		outputs: 2,
+		inputLabels: [
+			"IN: payload da requisição"
+		],
+		outputLabels: [
+			"OUT 1: mensagens recebidas do servidor",
+			"OUT 2: status de falhas e reconexões"
+		],
+		paletteLabel: "tankpay",
+		oneditprepare: function () {
+			const node = this; // <- pega valores do node
+
+			const rowPath = $("#row-node-input-path");
+			const rowAuth = $("#row-node-input-auth");
+			const rowReqAuth = $("#row-node-reqAuth");
+
+			const serverField = $("#node-input-server");
+			const pathField = $("#node-input-path");
+			const isReqAuthField = $("#node-input-isReqAuth");
+
+
+
+			function updateNodeNameFromPath() {
+				// if (!$("#node-input-name").val() || $("#node-input-name").val() === undefined){
+				// 	if (pathNode && pathNode.name) {
+				// 		$("#node-input-name").val(pathNode.name);
+				// 	}
+				// }
+				$("#node-input-pathName").val(undefined);
+				const server = RED.nodes.node(serverField.val());
+				const pathNode = RED.nodes.node(pathField.val());
+				if (server && pathNode && pathNode.name) {
+					$("#node-input-pathName").val(pathNode.name);
+				}
+			}
+
+			function updateUI() {
+				const server = RED.nodes.node(serverField.val());
+				const path = RED.nodes.node(pathField.val());
+				let checked = isReqAuthField.is(":checked");
+
+				// try {
+				// 	$("#node-input-isReqAuth").prop("disabled", false);
+				// 	$("#node-input-isReqAuth-label").css({ opacity: 1});
+				// 	const method = path._def?.defaults?.method?.value;
+
+				// 	$("#node-input-info").val(`@~> ${JSON.stringify(path)}`)
+
+
+				// 	if (method.toLowerCase() === 'get'){
+				// 			$("#node-input-isReqAuth").prop("disabled", true);
+				// 			$("#node-input-isReqAuth-label").css({ opacity: 0.5, cursor: "not-allowed" });
+				// 	}
+				// } catch (error) {}
+
+
+				// if (path.method.toLowerCase() === 'get') {
+				// if (path.method === 'GET'){
+				// }
+				// }
+				// }else{
+				// 	$("#node-input-isReqAuth").prop("disabled", false);
+				// }
+
+				// esconde tudo inicialmente
+				rowPath.hide();
+				rowReqAuth.hide();
+				rowAuth.hide();
+				$("#node-input-pathName").val("");
+
+				if (server) {
+					rowPath.show();
+					if (path) {
+						rowReqAuth.show();
+						if (checked) {
+							rowAuth.show();
+						}
+					}
+				}
+				updateNodeNameFromPath();
+			}
+
+			// inicializa checkbox com valor salvo
+			isReqAuthField.prop("checked", node.isReqAuth);
+
+			setTimeout(() => {
+				updateUI();
+
+				serverField.on("change", () => setTimeout(updateUI, 20));
+				pathField.on("change", () => setTimeout(updateUI, 20));
+				isReqAuthField.on("change", updateUI);
+			}, 20);
+		}
+	});
+</script>
