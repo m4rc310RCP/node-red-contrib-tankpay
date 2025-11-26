@@ -12,3 +12,52 @@ Thumbs.db
 # Temp files
 tmp/
 temp/
+
+# Node-RED runtime files
+*.log
+*.pid
+*.pid.lock
+
+# Node-RED flow files (gerados automaticamente)
+flows_*.json.tmp
+flows_cred.json
+flows.json.backup
+flows.json.backup.*
+
+# Ambiente Node.js
+node_modules/
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+package-lock.json
+pnpm-lock.yaml
+
+# Diretório de dados padrão do Node-RED
+.red/
+.red/*
+
+# Diretório do usuário do Node-RED
+userdata/
+userdata/*
+.data/*
+data/*
+
+# Configurações locais
+*.env
+.env.local
+.env.*.local
+
+# Arquivos temporários do Editor
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Credenciais e secrets
+*.key
+*.pem
+.secret
+secrets.json
+
+# Docker
+docker-data/

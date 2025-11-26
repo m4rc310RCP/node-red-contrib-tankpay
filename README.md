@@ -1,13 +1,17 @@
-# node-red-contrib-mls-websocket
+# node-red-contrib-tankpay
 
-Um conjunto de nós Node-RED para conectar a servidores WebSocket, com suporte a:
+Este pacote fornece um conjunto de nós para integrar facilmente a API Tankpay dentro do Node-RED.
+Com ele, você pode configurar servidor, autenticação, paths e realizar chamadas à API usando um nó principal simples e intuitivo.
 
-- Configuração centralizada (config-node)
-- Reconexão automática com backoff exponencial
-- Reaproveitamento de lógica WS entre múltiplos nós
-- Nós incluídos:
-  - **mls-ws**: nó principal de conexão WebSocket
-  - **mls-ws-ping**: nó que envia pings periódicos usando a mesma configuração
+⸻
+
+🚀 Funcionalidades
+	•	Configuração de servidor Tankpay
+	•	Configuração de autenticação
+	•	Configuração de paths (rota + método)
+	•	Nó principal para chamadas à API Tankpay
+	•	Validações automáticas (CPF/CNPJ, tokens, URLs, etc.)
+	•	Compatível com Node-RED >= 3.x
 
 ---
 
@@ -17,4 +21,4 @@ Via Node-RED:
 
 ```bash
 cd ~/.node-red
-npm install /caminho/para/node-red-contrib-mls-websocket
+npm i node-red-contrib-tankpay

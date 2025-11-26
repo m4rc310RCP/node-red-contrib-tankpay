@@ -1,0 +1,40 @@
+<script type="text/x-red" data-template-name="tankpay-email">
+  <div class="form-row">
+    <label for="node-input-name"><i class="fa fa-tag"></i> Nome</label>
+    <input type="text" id="node-input-name" placeholder="Nome">
+  </div>
+
+	<div class="form-row">
+    <label for="node-input-key"><i class="fa fa-tag"></i> Resend Key</label>
+    <input type="password" id="node-input-key" placeholder="Resend Key">
+  </div>
+</script>
+
+<script type="text/javascript">
+	RED.nodes.registerType('tankpay-email', {
+		category: 'network',
+		color: "#22BC62",
+		defaults: {
+			name: { value: "" },
+			key: { value: "", required: true }
+		},
+		inputs: 1,
+		outputs: 2,
+		inputLabels: [
+			"IN: recebe mensagens para enviar via email"
+		],
+		outputLabels: [
+			"OUT 1: mensagens recebidas do servidor",
+			"OUT 2: status de falhas e reconexões"
+		],
+		icon: "envelope.svg",
+		paletteLabel: "Resend email",
+		label: function () { return this.name || "email"; }
+	});
+</script>
+
+<script type="text/x-red" data-help-name="tankpay-email">
+    <p><b>Resend Email</b> é um nó de envio de e-mails.</p>
+
+    <p>Use para enviar e-mails para contatos.</p>
+</script>

@@ -44,7 +44,7 @@
 <script type="text/javascript">
 	RED.nodes.registerType('tankpay-main', {
 		category: 'network',
-		color: "#94C9D5",
+		color: "#62AEFE",
 		icon: "white-globe.svg",
 		defaults: {
 			name: { value: "" },
@@ -55,9 +55,6 @@
 			auth: { value: "", type: "tankpay-auth-config", required: false},
 		},
 		label: function () {
-			// const pathName = $("#node-input-name").val();
-			//const pathField = $("#node-input-path");
-			//const pathNode = RED.nodes.node(pathField.val());
 			return this.name || this.pathName || "Tankpay";
 		},
 		inputs: 1,
@@ -81,14 +78,7 @@
 			const pathField = $("#node-input-path");
 			const isReqAuthField = $("#node-input-isReqAuth");
 
-
-
 			function updateNodeNameFromPath() {
-				// if (!$("#node-input-name").val() || $("#node-input-name").val() === undefined){
-				// 	if (pathNode && pathNode.name) {
-				// 		$("#node-input-name").val(pathNode.name);
-				// 	}
-				// }
 				$("#node-input-pathName").val(undefined);
 				const server = RED.nodes.node(serverField.val());
 				const pathNode = RED.nodes.node(pathField.val());
@@ -102,30 +92,6 @@
 				const path = RED.nodes.node(pathField.val());
 				let checked = isReqAuthField.is(":checked");
 
-				// try {
-				// 	$("#node-input-isReqAuth").prop("disabled", false);
-				// 	$("#node-input-isReqAuth-label").css({ opacity: 1});
-				// 	const method = path._def?.defaults?.method?.value;
-
-				// 	$("#node-input-info").val(`@~> ${JSON.stringify(path)}`)
-
-
-				// 	if (method.toLowerCase() === 'get'){
-				// 			$("#node-input-isReqAuth").prop("disabled", true);
-				// 			$("#node-input-isReqAuth-label").css({ opacity: 0.5, cursor: "not-allowed" });
-				// 	}
-				// } catch (error) {}
-
-
-				// if (path.method.toLowerCase() === 'get') {
-				// if (path.method === 'GET'){
-				// }
-				// }
-				// }else{
-				// 	$("#node-input-isReqAuth").prop("disabled", false);
-				// }
-
-				// esconde tudo inicialmente
 				rowPath.hide();
 				rowReqAuth.hide();
 				rowAuth.hide();
@@ -143,7 +109,6 @@
 				updateNodeNameFromPath();
 			}
 
-			// inicializa checkbox com valor salvo
 			isReqAuthField.prop("checked", node.isReqAuth);
 
 			setTimeout(() => {

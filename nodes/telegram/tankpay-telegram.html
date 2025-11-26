@@ -1,0 +1,40 @@
+<script type="text/x-red" data-template-name="tankpay-telegram">
+  <div class="form-row">
+    <label for="node-input-name"><i class="fa fa-tag"></i> Nome</label>
+    <input type="text" id="node-input-name" placeholder="Telegram">
+  </div>
+
+	<div class="form-row">
+    <label for="node-input-telegram"><i class="fa fa-tag"></i> Telegram Config</label>
+    <input type="text" id="node-input-telegram" placeholder="Telegram Config">
+  </div>
+</script>
+
+<script type="text/javascript">
+	RED.nodes.registerType('tankpay-telegram', {
+		category: 'network',
+		color: "#2EA6E2",
+		defaults: {
+			name: { value: "" },
+			telegram: { value: "", type: "tankpay-telegram-config", required: true },
+		},
+		inputs: 1,
+		outputs: 2,
+		inputLabels: [
+			"IN: recebe mensagens para enviar via email"
+		],
+		outputLabels: [
+			"OUT 1: mensagens recebidas do servidor",
+			"OUT 2: status de falhas e reconexões"
+		],
+		icon: "telegram-brands-solid-full.svg",
+		paletteLabel: "Bot Telegram",
+		label: function () { return this.name || "Telegram"; }
+	});
+</script>
+
+<script type="text/x-red" data-help-name="tankpay-telegram">
+    <p><b>Telegram Bot</b> é um nó de envio de mensagens para o bot Telegram.</p>
+
+    <p>Use para enviar mensagens para o Telegram.</p>
+</script>

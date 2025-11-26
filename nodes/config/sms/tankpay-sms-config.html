@@ -1,0 +1,33 @@
+<script type="text/x-red" data-template-name="tankpay-sms-config">
+	<div class="form-row">
+    <label for="node-config-input-name"><i class="fa fa-tag"></i> Nome</label>
+    <input type="text" id="node-config-input-name" placeholder="Nome" />
+  </div>
+
+	<div class="form-row">
+    <label for="node-config-input-url"><i class="fa fa-tag"></i> URL</label>
+    <input type="text" id="node-config-input-url" placeholder="" />
+  </div>
+
+	<div class="form-row">
+    <label for="node-config-input-key"><i class="fa fa-tag"></i> Infobip KEY</label>
+    <input type="password" id="node-config-input-key" placeholder="" />
+  </div>
+
+</script>
+<script type="text/javascript">
+	RED.nodes.registerType('tankpay-sms-config', {
+    category: 'config',
+    defaults: {
+      name: { value: "" },
+      url: { value:"https://xkxj14.api.infobip.com", required:true},
+      key: { value: "", required:true },
+    },
+		paletteLabel: function () {
+			return this.name || 'Infobip config';
+		},
+    label: function () {
+      return this.name || 'Infobip config';
+    }
+  });
+</script>

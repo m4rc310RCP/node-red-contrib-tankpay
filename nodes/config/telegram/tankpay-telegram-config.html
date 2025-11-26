@@ -1,0 +1,33 @@
+<script type="text/x-red" data-template-name="tankpay-telegram-config">
+	<div class="form-row">
+    <label for="node-config-input-name"><i class="fa fa-tag"></i> Nome</label>
+    <input type="text" id="node-config-input-name" placeholder="Nome" />
+  </div>
+
+	<div class="form-row">
+    <label for="node-config-input-token"><i class="fa fa-tag"></i> Bot Token</label>
+    <input type="password" id="node-config-input-token" placeholder="" />
+  </div>
+
+	<div class="form-row">
+    <label for="node-config-input-chatid"><i class="fa fa-tag"></i> Chat ID</label>
+    <input type="password" id="node-config-input-chatid" placeholder="" />
+  </div>
+
+</script>
+<script type="text/javascript">
+	RED.nodes.registerType('tankpay-telegram-config', {
+    category: 'config',
+    defaults: {
+      name: { value: "" },
+      token: { value:"", required:true},
+      chatid: { value:"", required:true},
+    },
+		paletteLabel: function () {
+			return this.name || 'Bot Telegram config';
+		},
+    label: function () {
+      return this.name || 'Bot Telegram config';
+    }
+  });
+</script>

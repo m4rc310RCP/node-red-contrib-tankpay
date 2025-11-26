@@ -1,8 +1,6 @@
 const axios = require("axios");
 const { sanitizeCpfCnpj, calculateToken } = require("../../lib/tankpay-utils");
 
-
-
 module.exports = function (RED) {
 	function TankPayNode(config) {
 		RED.nodes.createNode(this, config);
@@ -23,7 +21,6 @@ module.exports = function (RED) {
 			}
 		}
 
-
 		node.on("input", async (msg) => {
 			try {
 				safeStatus({ fill: "yellow", shape: "dot", text: "aguarde..." });
@@ -36,10 +33,14 @@ module.exports = function (RED) {
 				if (this.isReqAuth) {
 					const secret = confServer.jwtSecret;
 					const cpfCnpj = sanitizeCpfCnpj(confAuth.cpfCnpj);
+					const codeCompany = confAuth.codeCompany
 
-					const payload = { nr_cpfclient: cpfCnpj };
+					let payload_ = { nr_cpfclient: cpfCnpj };
+					if (confAuth.isBranch){
+						payload_ = { nr_cpfclient: cpfCnpj, cd_posto: codeCompany}; 
+					}
 
-					const token = calculateToken(payload, secret, {
+					const token = calculateToken(payload_, secret, {
 						expiresIn: "365d",
 					})
 					bearerToken = `Bearer ${token}`
@@ -48,17 +49,42 @@ module.exports = function (RED) {
 				const path = confPath.path.replace(/^\/+|\/+$/g, '');
 				const method = confPath.method.toUpperCase();
 
-				const uri = `${url}/${version}/${path}`;
+				let uri = `${url}/${version}/${path}`;
+				
+				payload = JSON.parse(payload);
+				uri = uri.replace(/\{(\w+)\}/g, (match, key) => {
+					return payload[key] ?? match;
+				});
 
-				const response = await axios({
+				const config = {
 					url: uri,
 					method,
 					headers: {
 						Authorization: bearerToken,
 						"Content-Type": "application/json"
-					},
-					data: payload
-				});
+					}
+				};
+
+				// Se for GET, coloca os dados em `params`
+				if (method.toUpperCase() === "GET" && payload) {
+					config.params = payload;
+				} else {
+					config.data = payload;
+				}
+
+
+				// const response = await axios({
+				// 	url: uri,
+				// 	method,
+				// 	headers: {
+				// 		Authorization: bearerToken,
+				// 		"Content-Type": "application/json"
+				// 	},
+				// 	data: payload
+				// });
+
+				const response = await axios(config);
+
 
 				msg.payload = response.data;
 

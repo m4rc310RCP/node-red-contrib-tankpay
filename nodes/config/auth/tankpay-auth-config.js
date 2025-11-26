@@ -4,6 +4,8 @@ module.exports = function(RED) {
 				this.name = config.name;
         this.cpfCnpj = config.cpfCnpj;
 				this.password = config.password;
+				this.isBranch = config.isBranch;
+				this.codeCompany = config.codeCompany;
     }
 
     RED.nodes.registerType("tankpay-auth-config", TankpayAuthConfigNode);

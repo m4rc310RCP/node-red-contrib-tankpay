@@ -9,24 +9,63 @@
     <input type="text" id="node-config-input-cpfCnpj" placeholder="000.000.000-00">
 	</div>
 
-  <div class="form-row">
+	<div class="form-row" id="row-node-isBranch" style="display: flex;">
+    <label>&nbsp;</label>
+    <div style="display: flex; margin-left: 5px; flex-direction: column-reverse; gap: 10px; justify-content: center;">
+      <div style="display: flex; gap: 10px">
+        <input type="checkbox" id="node-config-input-isBranch" style="margin: 0px;">
+        <label id="node-input-isBranch-label" for="node-config-input-isBranch" style="text-wrap: nowrap; margin-bottom: 0;">Usuário é uma Empresa/Filial?</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-row" id="form-row-codeCompany">
+    <label for="node-config-input-codeCompany"><i class="fa fa-tag"></i> Cód. Empresa</label>
+    <input type="numeric" id="node-config-input-codeCompany" placeholder="Código Empresa">
+	</div>
+
+  <div class="form-row" id="form-row-password">
     <label for="node-config-input-password"><i class="fa fa-tag"></i> Senha</label>
     <input type="password" id="node-config-input-password" placeholder="Senha">
 	</div>
 </script>
 <script type="text/javascript">
-  RED.nodes.registerType('tankpay-auth-config', {
-    category: 'config',
-    defaults: {
-      name: { value: "" },
-      cpfCnpj: { value: "", required: true },
-      password: { value: "", required: true },
-    },
+	RED.nodes.registerType('tankpay-auth-config', {
+		category: 'config',
+		defaults: {
+			name: { value: "" },
+			cpfCnpj: { value: "", required: true },
+			isBranch: { value: false, required: true },
+			codeCompany: { value: "", required: false },
+			password: { value: "", required: false },
+		},
 		paletteLabel: function () {
 			return this.name || this.cpfCnpj || ""
 		},
-    label: function () {
-      return this.name || this.cpfCnpj || "";
-    }
-  });
+		label: function () {
+			return this.name || this.cpfCnpj || "";
+		},
+		oneditprepare: function () {
+			const node = this; 
+			const isBranchField = $("#node-config-input-isBranch");
+			const formRowPassword = $("#form-row-password");
+			const formRowCodeCompany = $("#form-row-codeCompany");
+
+			const updateUI = () => {
+				let checked = isBranchField.is(":checked");
+				if (checked) {
+					formRowPassword.hide();
+					formRowCodeCompany.show();
+				} else {
+					formRowCodeCompany.hide();
+					formRowPassword.show();
+				}
+			}
+
+			setTimeout(() => {
+				updateUI();
+				isBranchField.on("change", () => updateUI());
+			}, 20);
+		}
+	});
 </script>
